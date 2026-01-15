@@ -7,14 +7,12 @@
 
 ## Step 1: Choose a Project
 
-Available projects:
-- `bqts-devtoy-h7vyzg` (Project ID)
-- `chloe-sandbox-566p1p` (Project ID)
-- `csv-850717890527-20260114` (Project ID)
-- `csv-850717890527-20260115` (Project ID)
-- `test-test-test-5a8d4` (Project ID)
+**Default Project:**
+```
+google.com:datcom-import-dev
+```
 
-Replace `YOUR_PROJECT_ID` below with one of these project IDs.
+Replace `YOUR_PROJECT_ID` below with your project ID if using a different project.
 
 ## Step 2: Set Up Artifact Registry (One-time)
 
@@ -91,7 +89,7 @@ Run this in your terminal (after replacing YOUR_PROJECT_ID):
 
 ```bash
 #!/bin/bash
-PROJECT_ID="YOUR_PROJECT_ID"
+PROJECT_ID="${1:-google.com:datcom-import-dev}"
 REGION="us-central1"
 REPO="docker-repo"
 IMAGE="license-finder-app"

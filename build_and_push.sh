@@ -6,7 +6,7 @@ set -e
 # ============================================
 
 # Configuration - EDIT THESE VALUES
-PROJECT_ID="${1:-YOUR_PROJECT_ID}"
+PROJECT_ID="${1:-google.com:datcom-import-dev}"
 REGION="us-central1"
 REPO="docker-repo"
 IMAGE="license-finder-app"
@@ -22,12 +22,7 @@ if [ "$PROJECT_ID" = "YOUR_PROJECT_ID" ]; then
     echo -e "${RED}Error: Please provide a project ID${NC}"
     echo "Usage: ./build_and_push.sh <PROJECT_ID>"
     echo ""
-    echo "Available projects:"
-    echo "  - bqts-devtoy-h7vyzg"
-    echo "  - chloe-sandbox-566p1p"
-    echo "  - csv-850717890527-20260114"
-    echo "  - csv-850717890527-20260115"
-    echo "  - test-test-test-5a8d4"
+    echo "Default project: google.com:datcom-import-dev"
     exit 1
 fi
 

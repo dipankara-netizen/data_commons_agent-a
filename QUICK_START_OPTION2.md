@@ -9,20 +9,17 @@ cd data_commons_agent-a
 ```
 
 ### Step 2: Run the Build Script
-Choose one of your available projects:
-- `bqts-devtoy-h7vyzg`
-- `chloe-sandbox-566p1p`
-- `csv-850717890527-20260114`
-- `csv-850717890527-20260115`
-- `test-test-test-5a8d4`
-
-Then run:
 ```bash
 chmod +x build_and_push.sh
-./build_and_push.sh bqts-devtoy-h7vyzg
+./build_and_push.sh
 ```
 
-Replace `bqts-devtoy-h7vyzg` with your chosen project ID.
+This will use the default project ID: `google.com:datcom-import-dev`
+
+Or specify a different project ID:
+```bash
+./build_and_push.sh your-project-id
+```
 
 ### What This Does:
 1. ✓ Sets your Google Cloud project
@@ -37,7 +34,7 @@ Replace `bqts-devtoy-h7vyzg` with your chosen project ID.
 **Option A: Deploy to Cloud Run**
 ```bash
 gcloud run deploy license-finder-app \
-  --image us-central1-docker.pkg.dev/bqts-devtoy-h7vyzg/docker-repo/license-finder-app:latest \
+  --image us-central1-docker.pkg.dev/google.com:datcom-import-dev/docker-repo/license-finder-app:latest \
   --platform managed \
   --region us-central1 \
   --allow-unauthenticated
@@ -45,8 +42,8 @@ gcloud run deploy license-finder-app \
 
 **Option B: Run Locally**
 ```bash
-docker pull us-central1-docker.pkg.dev/bqts-devtoy-h7vyzg/docker-repo/license-finder-app:latest
-docker run -p 8080:8080 us-central1-docker.pkg.dev/bqts-devtoy-h7vyzg/docker-repo/license-finder-app:latest
+docker pull us-central1-docker.pkg.dev/google.com:datcom-import-dev/docker-repo/license-finder-app:latest
+docker run -p 8080:8080 us-central1-docker.pkg.dev/google.com:datcom-import-dev/docker-repo/license-finder-app:latest
 ```
 
 Then open: `http://localhost:8080`
